@@ -1,0 +1,9 @@
+{
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "minified": true
+  },
+  "appid": "touristappid",
+  "projectname": "my-miniprogram"
+}
