@@ -1,0 +1,28 @@
+name: Upload WeChat MiniProgram
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install miniprogram-ci and upload
+        env:
+          APPID: ${{ secrets.APPID }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+        run: |
+          echo "$PRIVATE_KEY" > private.key
+          npm install miniprogram-ci
+          npx miniprogram-ci upload \
+            --pp ./ \
+            --pkp ./private.key \
+            --appid "$APPID" \
+            --uv 1.0.0 \
+            --ud "iPhone云端测试发布"
