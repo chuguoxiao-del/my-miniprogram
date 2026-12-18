@@ -1,50 +1,103 @@
-<view class="page">
-  <view class="header">
-    <text class="progress">第 {{currentIndex + 1}} / {{total}} 题</text>
-    <text class="score">已答对 {{correctCount}} 题</text>
+<view class="table-page">
+  <!-- 顶部标题与进度 -->
+  <view class="top-info">
+    <view class="sub-title">第 {{currentIndex + 1}} 题 / 共 {{total}} 题</view>
+    <view class="stat-pill">已答对 {{correctCount}} 题</view>
   </view>
 
-  <view wx:if="{{!finished}}" class="card">
-    <view class="title">{{current.title}}</view>
-    <view class="hand-box">
+  <!-- 顶部功能图标栏 -->
+  <view class="action-bar">
+    <view class="act-item" bindtap="toggleAnswer">
+      <view class="act-icon">?</view>
+      <text class="act-label">答案</text>
+    </view>
+    <view class="act-item" bindtap="toggleExplain">
+      <view class="act-icon">析</view>
+      <text class="act-label">分析</text>
+    </view>
+    <view class="act-item" bindtap="toggleFav">
+      <view class="act-icon {{current.fav ? 'icon-fav' : ''}}">{{current.fav ? '★' : '☆'}}</view>
+      <text class="act-label">{{current.fav ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="act-item" bindtap="openPicker">
+      <view class="act-icon">选</view>
+      <text class="act-label">选题</text>
+    </view>
+    <view class="act-item" bindtap="resetCurrent">
+      <view class="act-icon">↺</view>
+      <text class="act-label">重做</text>
+    </view>
+  </view>
+
+  <!-- 麻将牌展示区（两排，每排最多7张） -->
+  <view class="tiles-area">
+    <view class="tile-row">
       <view
-        wx:for="{{current.tiles}}"
-        wx:key="index"
-        class="tile {{item.focus ? 'tile-focus' : ''}}"
+        wx:for="{{row1}}"
+        wx:key="idx"
+        class="mj-tile {{item.suitClass}} {{selectedIdx === item.idx ? 'tile-selected' : ''}} {{showAnswer && item.isAnswer ? 'tile-answer' : ''}}"
+        data-idx="{{item.idx}}"
+        bindtap="tapTile"
       >
-        <text class="tile-num">{{item.num}}</text>
-        <text class="tile-suit">{{item.suit}}</text>
+        <text wx:if="{{item.lai}}" class="lai-tag">赖</text>
+        <text class="mj-num">{{item.label}}</text>
+        <text class="mj-suit">{{item.suitName}}</text>
       </view>
     </view>
-    <view class="question">{{current.question}}</view>
 
-    <view class="options">
-      <button
-        wx:for="{{current.options}}"
-        wx:key="value"
-        class="opt-btn {{selected === item.value ? (item.value === current.answer ? 'opt-correct' : 'opt-wrong') : (answered && item.value === current.answer ? 'opt-correct' : '')}}"
-        data-value="{{item.value}}"
-        bindtap="chooseOption"
+    <view class="tile-row" wx:if="{{row2.length > 0}}">
+      <view
+        wx:for="{{row2}}"
+        wx:key="idx"
+        class="mj-tile {{item.suitClass}} {{selectedIdx === item.idx ? 'tile-selected' : ''}} {{showAnswer && item.isAnswer ? 'tile-answer' : ''}}"
+        data-idx="{{item.idx}}"
+        bindtap="tapTile"
       >
-        {{item.label}}
-      </button>
-    </view>
-
-    <view wx:if="{{answered}}" class="result-box">
-      <view class="result-tag {{selected === current.answer ? 'tag-ok' : 'tag-err'}}">
-        {{selected === current.answer ? '回答正确！' : '推荐答案：' + current.answerLabel}}
+        <text wx:if="{{item.lai}}" class="lai-tag">赖</text>
+        <text class="mj-num">{{item.label}}</text>
+        <text class="mj-suit">{{item.suitName}}</text>
       </view>
-      <view class="explain">{{current.explain}}</view>
-      <button class="next-btn" bindtap="nextQuestion">
-        {{currentIndex + 1 === total ? '查看成绩' : '下一题'}}
-      </button>
     </view>
   </view>
 
-  <view wx:else class="card finish-card">
-    <view class="finish-title">本轮练习完成</view>
-    <view class="finish-score">{{correctCount}} / {{total}}</view>
-    <view class="finish-desc">正确率 {{accuracy}}%</view>
-    <button class="next-btn" bindtap="restart">再来一轮</button>
+  <!-- 提示文案 -->
+  <view class="hint-text">
+    {{selectedIdx === -1 ? '点击相应牌即可选中要打出的' : resultMsg}}
+  </view>
+
+  <!-- 答案与分析卡片 -->
+  <view wx:if="{{showAnswer || showExplain}}" class="info-card">
+    <view wx:if="{{showAnswer}}" class="card-row">
+      <text class="card-tag tag-green">推荐打出</text>
+      <text class="card-ans">{{current.answerText}}</text>
+    </view>
+    <view wx:if="{{showExplain}}" class="card-explain">
+      {{current.explain}}
+    </view>
+  </view>
+
+  <!-- 底部三按钮控制栏 -->
+  <view class="bottom-nav">
+    <button class="nav-btn" bindtap="prevQuestion">上一题</button>
+    <button class="nav-btn nav-mid" bindtap="openPicker">选题</button>
+    <button class="nav-btn" bindtap="nextQuestion">下一题</button>
+  </view>
+
+  <!-- 选题弹窗 -->
+  <view wx:if="{{showPicker}}" class="modal-mask" bindtap="closePicker">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-title">选择题号</view>
+      <view class="picker-grid">
+        <view
+          wx:for="{{questions}}"
+          wx:key="index"
+          class="picker-item {{currentIndex === index ? 'picker-active' : ''}}"
+          data-index="{{index}}"
+          bindtap="jumpTo"
+        >
+          {{index + 1}}
+        </view>
+      </view>
+    </view>
   </view>
 </view>
