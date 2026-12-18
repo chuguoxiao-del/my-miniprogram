@@ -24,5 +24,5 @@ jobs:
             --pp ./ \
             --pkp ./private.key \
             --appid "$APPID" \
-            --uv 1.0.0 \
-            --ud "iPhone云端测试发布"
+            --uv 1.0.1 \
+            --ud "麻将拆搭练习第一版"
