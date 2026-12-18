@@ -1,15 +1,142 @@
-.container {
-  padding: 48rpx 32rpx;
+page {
+  background-color: #f2f6f4;
+  color: #1f2d28;
+  font-size: 28rpx;
+}
+.page { padding: 28rpx; }
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  color: #4f635b;
+  font-size: 26rpx;
+}
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(30, 111, 80, 0.08);
+}
+.title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1e6f50;
+  margin-bottom: 24rpx;
+}
+.hand-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10rpx;
+  background: #e9f2ee;
+  border-radius: 14rpx;
+  padding: 24rpx 16rpx;
+  margin-bottom: 28rpx;
+}
+.tile {
+  width: 68rpx;
+  height: 92rpx;
+  background: #ffffff;
+  border: 2rpx solid #c8d6d0;
+  border-bottom: 6rpx solid #9eb5ab;
+  border-radius: 10rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
-.title {
-  font-size: 36rpx;
+.tile-focus {
+  border-color: #1e6f50;
+  background: #f6fffb;
+}
+.tile-num {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2d28;
+  line-height: 1.1;
+}
+.tile-suit {
+  font-size: 20rpx;
+  color: #5b7067;
+  margin-top: 4rpx;
+}
+.question {
+  font-size: 28rpx;
+  color: #2b3a34;
+  margin-bottom: 24rpx;
+  line-height: 1.5;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.opt-btn {
+  margin: 0;
+  width: 100%;
+  background: #f7f9f8;
+  color: #1f2d28;
+  border: 2rpx solid #d7e2dd;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  line-height: 2.6;
+}
+.opt-correct {
+  background: #e2f5ec;
+  border-color: #1e6f50;
+  color: #14533b;
   font-weight: 600;
-  margin-bottom: 16rpx;
 }
-.desc {
+.opt-wrong {
+  background: #fdecec;
+  border-color: #d9534f;
+  color: #a9322f;
+}
+.result-box {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx dashed #dce5e1;
+}
+.result-tag {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+.tag-ok { color: #1e6f50; }
+.tag-err { color: #c9413d; }
+.explain {
   font-size: 26rpx;
-  color: #666666;
+  color: #4a5a53;
+  line-height: 1.65;
+  margin-bottom: 24rpx;
+}
+.next-btn {
+  width: 100%;
+  background: #1e6f50;
+  color: #ffffff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  line-height: 2.7;
+  margin: 0;
+}
+.finish-card {
+  text-align: center;
+  padding: 56rpx 32rpx;
+}
+.finish-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1e6f50;
+  margin-bottom: 20rpx;
+}
+.finish-score {
+  font-size: 72rpx;
+  font-weight: 700;
+  color: #1f2d28;
+  margin-bottom: 8rpx;
+}
+.finish-desc {
+  font-size: 28rpx;
+  color: #5b7067;
+  margin-bottom: 36rpx;
 }
