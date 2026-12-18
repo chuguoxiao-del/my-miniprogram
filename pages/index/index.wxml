@@ -1,0 +1,4 @@
+<view class="container">
+  <text class="title">空白框架已就绪</text>
+  <text class="desc">后续功能可直接在此基础上扩展</text>
+</view>
