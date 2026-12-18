@@ -1,4 +1,50 @@
-<view class="container">
-  <text class="title">空白框架已就绪</text>
-  <text class="desc">后续功能可直接在此基础上扩展</text>
+<view class="page">
+  <view class="header">
+    <text class="progress">第 {{currentIndex + 1}} / {{total}} 题</text>
+    <text class="score">已答对 {{correctCount}} 题</text>
+  </view>
+
+  <view wx:if="{{!finished}}" class="card">
+    <view class="title">{{current.title}}</view>
+    <view class="hand-box">
+      <view
+        wx:for="{{current.tiles}}"
+        wx:key="index"
+        class="tile {{item.focus ? 'tile-focus' : ''}}"
+      >
+        <text class="tile-num">{{item.num}}</text>
+        <text class="tile-suit">{{item.suit}}</text>
+      </view>
+    </view>
+    <view class="question">{{current.question}}</view>
+
+    <view class="options">
+      <button
+        wx:for="{{current.options}}"
+        wx:key="value"
+        class="opt-btn {{selected === item.value ? (item.value === current.answer ? 'opt-correct' : 'opt-wrong') : (answered && item.value === current.answer ? 'opt-correct' : '')}}"
+        data-value="{{item.value}}"
+        bindtap="chooseOption"
+      >
+        {{item.label}}
+      </button>
+    </view>
+
+    <view wx:if="{{answered}}" class="result-box">
+      <view class="result-tag {{selected === current.answer ? 'tag-ok' : 'tag-err'}}">
+        {{selected === current.answer ? '回答正确！' : '推荐答案：' + current.answerLabel}}
+      </view>
+      <view class="explain">{{current.explain}}</view>
+      <button class="next-btn" bindtap="nextQuestion">
+        {{currentIndex + 1 === total ? '查看成绩' : '下一题'}}
+      </button>
+    </view>
+  </view>
+
+  <view wx:else class="card finish-card">
+    <view class="finish-title">本轮练习完成</view>
+    <view class="finish-score">{{correctCount}} / {{total}}</view>
+    <view class="finish-desc">正确率 {{accuracy}}%</view>
+    <button class="next-btn" bindtap="restart">再来一轮</button>
+  </view>
 </view>
