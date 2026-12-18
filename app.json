@@ -3,8 +3,9 @@
     "pages/index/index"
   ],
   "window": {
-    "navigationBarTitleText": "麻将拆搭练习",
-    "navigationBarBackgroundColor": "#1e6f50",
-    "navigationBarTextStyle": "white"
+    "navigationBarTitleText": "拆搭练习 [通用]",
+    "navigationBarBackgroundColor": "#0f6b5c",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f6b5c"
   }
 }
