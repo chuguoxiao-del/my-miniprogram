@@ -1,106 +1,69 @@
 const QUESTIONS = [
   {
-    title: '边张 vs 两面搭子',
-    tiles: [
-      { num: '1', suit: '万', focus: true },
-      { num: '2', suit: '万', focus: true },
-      { num: '5', suit: '万', focus: true },
-      { num: '6', suit: '万', focus: true },
-      { num: '3', suit: '条' },
-      { num: '4', suit: '条' },
-      { num: '5', suit: '条' }
-    ],
-    question: '已有1组顺子，其余4张为2个搭子，需要拆一个留一个，优先打哪张？',
-    options: [
-      { label: '打 1万（拆边张）', value: '1w' },
-      { label: '打 5万（拆两面）', value: '5w' },
-      { label: '打 6万（拆两面）', value: '6w' }
-    ],
-    answer: '1w',
-    answerLabel: '打 1万',
-    explain: '12万是边张搭子，只进3万；56万是两面搭子，进4万和7万。先拆边张留两面，进张翻倍。'
+    tiles: ['1万', '2万', '5万', '6万', '3条', '4条', '5条', '7筒', '8筒', '9筒', '2筒', '2筒', '8万', '8万'],
+    answerKeys: ['1万'],
+    answerText: '1万',
+    explain: '12万是边张搭子，只进3万；56万是两面搭子，进4万和7万。拆边张留两面，进张效率更高。',
+    fav: false
   },
   {
-    title: '嵌张 vs 两面搭子',
-    tiles: [
-      { num: '2', suit: '筒', focus: true },
-      { num: '4', suit: '筒', focus: true },
-      { num: '6', suit: '筒', focus: true },
-      { num: '7', suit: '筒', focus: true },
-      { num: '8', suit: '万' },
-      { num: '8', suit: '万' }
-    ],
-    question: '将牌已定，需要拆掉一个搭子，优先打哪张？',
-    options: [
-      { label: '打 2筒（拆嵌张）', value: '2t' },
-      { label: '打 6筒（拆两面）', value: '6t' },
-      { label: '打 7筒（拆两面）', value: '7t' }
-    ],
-    answer: '2t',
-    answerLabel: '打 2筒',
-    explain: '24筒是嵌张，只进3筒；67筒是两面，进5筒和8筒。优先保留两面搭子。'
+    tiles: ['2筒', '4筒', '6筒', '7筒', '1条', '2条', '3条', '4万', '5万', '6万', '9条', '9条', '中', '中'],
+    laiKeys: ['中'],
+    answerKeys: ['2筒', '4筒'],
+    answerText: '2筒 或 4筒',
+    explain: '24筒是嵌张搭子（只进3筒），67筒是两面搭子（进5筒和8筒）。有红中赖子时优先保留两面搭子。',
+    fav: false
   },
   {
-    title: '边张 vs 嵌张改良',
-    tiles: [
-      { num: '1', suit: '条', focus: true },
-      { num: '2', suit: '条', focus: true },
-      { num: '4', suit: '万', focus: true },
-      { num: '6', suit: '万', focus: true },
-      { num: '7', suit: '筒' },
-      { num: '8', suit: '筒' },
-      { num: '9', suit: '筒' }
-    ],
-    question: '12条和46万必须拆一个，通常先拆哪边？',
-    options: [
-      { label: '先拆 12条（打1条）', value: '1s' },
-      { label: '先拆 46万（打4万）', value: '4w' }
-    ],
-    answer: '1s',
-    answerLabel: '先拆 12条',
-    explain: '12条改良空间小；46万摸到3万或7万还能变成两面搭子，潜力更大。'
+    tiles: ['1条', '2条', '4万', '6万', '2筒', '3筒', '4筒', '6筒', '7筒', '8筒', '5万', '5万', '8条', '8条'],
+    answerKeys: ['1条'],
+    answerText: '1条',
+    explain: '12条只能等3条且改良少；46万摸到3万或7万还能变成两面搭子，改良潜力更大。',
+    fav: false
   },
   {
-    title: '五连形拆法',
-    tiles: [
-      { num: '2', suit: '筒', focus: true },
-      { num: '3', suit: '筒', focus: true },
-      { num: '4', suit: '筒', focus: true },
-      { num: '5', suit: '筒', focus: true },
-      { num: '6', suit: '筒', focus: true },
-      { num: '9', suit: '万' },
-      { num: '9', suit: '万' }
-    ],
-    question: '23456筒里选一张打出，哪个拆法最伤效率？',
-    options: [
-      { label: '打 2筒（留3456筒）', value: '2t' },
-      { label: '打 4筒（割裂连形）', value: '4t' },
-      { label: '打 6筒（留2345筒）', value: '6t' }
-    ],
-    answer: '4t',
-    answerLabel: '打 4筒',
-    explain: '拆中间的4筒会把连形割裂；留2345或3456筒更灵活。'
+    tiles: ['2筒', '3筒', '4筒', '5筒', '6筒', '7万', '8万', '9万', '3条', '4条', '5条', '9万', '9万', '9条'],
+    answerKeys: ['9条'],
+    answerText: '9条',
+    explain: '9条是孤张且靠边难连顺子；优先切掉孤张保留23456筒复合连形。',
+    fav: false
   },
   {
-    title: '对子 vs 两面搭子',
-    tiles: [
-      { num: '5', suit: '条', focus: true },
-      { num: '5', suit: '条', focus: true },
-      { num: '7', suit: '条', focus: true },
-      { num: '8', suit: '条', focus: true },
-      { num: '3', suit: '筒' },
-      { num: '3', suit: '筒' }
-    ],
-    question: '已有33筒做将，55条和78条只需留一组面子，优先拆哪组？',
-    options: [
-      { label: '拆 55条（打5条）', value: '5s' },
-      { label: '拆 78条（打7条）', value: '7s' }
-    ],
-    answer: '5s',
-    answerLabel: '拆 55条',
-    explain: '将牌已定时，两面搭子78条进张更宽，优先保留。'
+    tiles: ['5条', '5条', '7条', '8条', '1万', '2万', '3万', '4筒', '5筒', '6筒', '3筒', '3筒', '7万', '7万'],
+    answerKeys: ['5条'],
+    answerText: '5条',
+    explain: '已有将牌时，两面搭子78条（进6条9条）的自摸进张宽于多余的对子55条。',
+    fav: false
   }
 ];
+
+function parseTile(raw, idx, answerKeys, laiKeys) {
+  let label = raw;
+  let suitName = '';
+  let suitClass = 'suit-zi';
+  if (raw.endsWith('万')) {
+    label = raw[0];
+    suitName = '万';
+    suitClass = 'suit-wan';
+  } else if (raw.endsWith('条')) {
+    label = raw[0];
+    suitName = '条';
+    suitClass = 'suit-tiao';
+  } else if (raw.endsWith('筒')) {
+    label = raw[0];
+    suitName = '筒';
+    suitClass = 'suit-tong';
+  }
+  return {
+    raw,
+    idx,
+    label,
+    suitName,
+    suitClass,
+    isAnswer: answerKeys.includes(raw),
+    lai: (laiKeys || []).includes(raw)
+  };
+}
 
 Page({
   data: {
@@ -108,47 +71,109 @@ Page({
     total: QUESTIONS.length,
     currentIndex: 0,
     current: QUESTIONS[0],
-    selected: '',
-    answered: false,
+    row1: [],
+    row2: [],
+    selectedIdx: -1,
+    resultMsg: '',
+    showAnswer: false,
+    showExplain: false,
+    showPicker: false,
     correctCount: 0,
-    finished: false,
-    accuracy: 0
+    answeredMap: {}
   },
-  chooseOption(e) {
-    if (this.data.answered) return;
-    const value = e.currentTarget.dataset.value;
-    const isCorrect = value === this.data.current.answer;
+
+  onLoad() {
+    this.loadQuestion(0);
+  },
+
+  loadQuestion(index) {
+    const q = this.data.questions[index];
+    const parsed = q.tiles.map((t, i) => parseTile(t, i, q.answerKeys, q.laiKeys));
     this.setData({
-      selected: value,
-      answered: true,
-      correctCount: isCorrect ? this.data.correctCount + 1 : this.data.correctCount
+      currentIndex: index,
+      current: q,
+      row1: parsed.slice(0, 7),
+      row2: parsed.slice(7),
+      selectedIdx: -1,
+      resultMsg: '',
+      showAnswer: false,
+      showExplain: false
     });
   },
-  nextQuestion() {
-    const nextIdx = this.data.currentIndex + 1;
-    if (nextIdx >= this.data.total) {
-      this.setData({
-        finished: true,
-        accuracy: Math.round((this.data.correctCount / this.data.total) * 100)
-      });
-      return;
+
+  tapTile(e) {
+    const idx = e.currentTarget.dataset.idx;
+    const raw = this.data.current.tiles[idx];
+    const isCorrect = this.data.current.answerKeys.includes(raw);
+    const key = 'q_' + this.data.currentIndex;
+    let correctCount = this.data.correctCount;
+    const answeredMap = this.data.answeredMap;
+
+    if (isCorrect && !answeredMap[key]) {
+      correctCount += 1;
+      answeredMap[key] = true;
     }
+
     this.setData({
-      currentIndex: nextIdx,
-      current: this.data.questions[nextIdx],
-      selected: '',
-      answered: false
+      selectedIdx: idx,
+      resultMsg: isCorrect ? `答对了！打出「${raw}」是最佳选择` : `打出「${raw}」不太理想，再想想或点上方“答案”`,
+      showExplain: isCorrect ? true : this.data.showExplain,
+      showAnswer: isCorrect ? true : this.data.showAnswer,
+      correctCount,
+      answeredMap
     });
   },
-  restart() {
+
+  toggleAnswer() {
+    this.setData({ showAnswer: !this.data.showAnswer });
+  },
+
+  toggleExplain() {
+    this.setData({ showExplain: !this.data.showExplain });
+  },
+
+  toggleFav() {
+    const list = this.data.questions;
+    const idx = this.data.currentIndex;
+    list[idx].fav = !list[idx].fav;
     this.setData({
-      currentIndex: 0,
-      current: this.data.questions[0],
-      selected: '',
-      answered: false,
-      correctCount: 0,
-      finished: false,
-      accuracy: 0
+      questions: list,
+      current: list[idx]
     });
-  }
+  },
+
+  resetCurrent() {
+    this.setData({
+      selectedIdx: -1,
+      resultMsg: '',
+      showAnswer: false,
+      showExplain: false
+    });
+  },
+
+  prevQuestion() {
+    const prev = (this.data.currentIndex - 1 + this.data.total) % this.data.total;
+    this.loadQuestion(prev);
+  },
+
+  nextQuestion() {
+    const next = (this.data.currentIndex + 1) % this.data.total;
+    this.loadQuestion(next);
+  },
+
+  openPicker() {
+    this.setData({ showPicker: true });
+  },
+
+  closePicker() {
+    this.setData({ showPicker: false });
+  },
+
+  jumpTo(e) {
+    const idx = e.currentTarget.dataset.index;
+    this.setData({ showPicker: false });
+    this.loadQuestion(idx);
+  },
+
+  noop() {}
 });
